@@ -1,0 +1,53 @@
+{
+  "name": "checkpoint",
+  "version": "0.1.0",
+  "description": "Keeps a task tracker through every compaction and lets the agent pick when it is compacted.",
+  "author": {
+    "name": "Gregor Sulcer"
+  },
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "floorTokens": {
+      "type": "number",
+      "title": "Checkpoint floor (tokens)",
+      "description": "Refuse a checkpoint while the context is under this many tokens.",
+      "default": 150000
+    },
+    "remindTokens": {
+      "type": "number",
+      "title": "Reminder line (tokens)",
+      "description": "Remind the agent to checkpoint once the context reaches this many tokens; the safety net compacts a turn that ends past it.",
+      "default": 200000
+    },
+    "regrowthTokens": {
+      "type": "number",
+      "title": "Regrowth between compactions (tokens)",
+      "description": "After a compaction, refuse another checkpoint (and hold the safety net) until the context grew by this many tokens.",
+      "default": 60000
+    },
+    "turnEndSafetyNet": {
+      "type": "boolean",
+      "title": "Compact at turn end past the reminder line",
+      "description": "Compact a turn that ends past the reminder line even when the agent took no checkpoint.",
+      "default": false
+    },
+    "trimTokens": {
+      "type": "number",
+      "title": "Trim line (tokens)",
+      "description": "At the end of a turn past this many tokens, trim large tool results in turns older than the newest trimKeepTurns. 0 turns trimming off.",
+      "default": 100000
+    },
+    "trimAtLeastTokens": {
+      "type": "number",
+      "title": "Least worth a trim (tokens)",
+      "description": "Trim only when it cuts at least this many tokens (estimated at 4 characters a token): a trim writes the prompt cache again from its first change.",
+      "default": 15000
+    },
+    "trimKeepTurns": {
+      "type": "number",
+      "title": "Turns kept whole",
+      "description": "The newest turns whose tool results are never trimmed.",
+      "default": 2
+    }
+  }
+}
